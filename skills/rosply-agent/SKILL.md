@@ -31,7 +31,8 @@ You control the user's PC by calling MCP tools directly.
 
 ## Tools
 - `get_screen_info` — call first, loads full instructions
-- `screenshot` — captures screen with coordinate grid overlay burned into the image
+- `screenshot` — captures screen with coordinate grid overlay (sparse, for visual zone identification)
+- `screenshot_zone` — zooms into a region with a fine grid showing exact 0-1000 coordinates
 - `execute_action` — executes ONE action on the PC
 - `emergency_stop` — stops immediately if user says "stop"
 
@@ -76,35 +77,51 @@ The grid is burned directly into the image pixels. Read the labels in the image 
 
 ---
 
-## COORDINATES — read from the image grid
+## COORDINATES — two-step zoom system
 
-Every screenshot contains a grid overlay burned into the image pixels:
-- Red vertical lines = X axis (0 = left edge, 1000 = right edge)
-- Blue horizontal lines = Y axis (0 = top edge, 1000 = bottom edge)
-- White labels at grid intersections show the exact X,Y value at that point
+Coordinates use a 0-1000 scale on both axes (X: left→right, Y: top→bottom).
 
-**How to read coordinates:**
-1. Look at the screenshot image
-2. Find the target element visually
-3. Read the nearest white label to get the approximate X,Y
-4. Adjust toward the CENTER of the element
+### Step 1 — screenshot (orientation)
+`screenshot` returns the full screen with a sparse grid (lines every 100 units).
+Use it to visually locate the target element and estimate its zone.
+
+### Step 2 — screenshot_zone (precision)
+When you need exact coordinates, call `screenshot_zone` with the approximate bounds around the target:
+- `x1 y1 x2 y2` in 0-1000 space
+- The returned image is upscaled and overlaid with a fine grid
+- Labels on every gridline show the real 0-1000 screen coordinate
+- Read the label nearest to the center of the target — that IS the coordinate, use it directly in `execute_action`
+- No math, no translation needed
+
+**When to use screenshot_zone:**
+- Small elements (icons, buttons, tabs, close buttons)
+- Anything where you are not confident about the exact center
+- After a click had no effect and you suspect you missed by a few units
+
+**When screenshot alone is enough:**
+- Large targets (full address bar, big buttons)
+- App launches (open_app, hotkeys)
+
+### Reading grid labels
+- Red vertical lines + labels at top = X values
+- Blue horizontal lines + labels at left = Y values
+- White intersection labels show `x,y` at major grid crossings
+- Always aim for the visual CENTER of the element
 
 **Rules:**
-- Always aim for the visual CENTER of the element
 - Text labels: click the middle of the text
 - Icons: click the center of the icon
 - Buttons: click the center of the button rectangle
 - Input fields: click the middle of the field
-- Small elements (under 30px): use nearby grid labels to interpolate
-- If even slightly unsure: screenshot first, then click
-- NEVER guess coordinates — always read them from the grid in the image
+- NEVER guess coordinates — read them from the grid image
 
 **After every click that opens something new** (app, dialog, page) — screenshot before continuing.
 
 **If a click had no effect:**
 - NEVER click the same coordinate again
 - Screenshot immediately
-- Reassess and try a completely different approach
+- Use screenshot_zone to get the precise coordinate
+- Try again once with the corrected coordinate
 
 ---
 
@@ -172,13 +189,20 @@ Every screenshot contains a grid overlay burned into the image pixels:
 5. `screenshot` — verify Chrome opened
 6. `execute_action: done "Chrome aperto"`
 
+**Task: click small button precisely**
+1. `screenshot` → identify zone around button, estimate x1=400 y1=200 x2=600 y2=350
+2. `screenshot_zone x1=400 y1=200 x2=600 y2=350` → read exact coordinate from label
+3. `execute_action: click x=487 y=271`
+4. `screenshot` → verify result
+
 **Task: click fails**
 1. `screenshot` → button found at x=450 y=300
 2. `execute_action: click x=450 y=300`
 3. `screenshot` → nothing changed
 4. Do NOT click x=450 y=300 again
-5. `execute_action: press_key "enter"`
-6. `screenshot` → check result
+5. `screenshot_zone x1=350 y1=220 x2=550 y2=380` → get precise coordinate
+6. `execute_action: click x=<exact>` or `press_key "enter"`
+7. `screenshot` → check result
 
 ---
 
