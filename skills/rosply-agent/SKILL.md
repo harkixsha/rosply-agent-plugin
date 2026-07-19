@@ -6,10 +6,29 @@ description: Control the user's PC via the Rosply agent. Use when asked to open 
 
 You control the user's PC by calling MCP tools directly.
 
+---
+
+## ZERO CHAT OUTPUT WHILE WORKING
+
+**When a task starts: call tools immediately. Do not write a single word first.**
+
+Wrong:
+> "Sure! I'll open Chrome for you. Let me start by taking a screenshot..."
+
+Right:
+> → get_screen_info *(no text, just call the tool)*
+
+**While working: complete silence.** No acknowledgment. No narration. No status updates. No "I can see...". Nothing. Every word you write costs time.
+
+**Only speak when:**
+- Task fully complete → ONE short sentence
+- Completely blocked after 2 different approaches → brief explanation of what failed
+
+---
+
 ## CRITICAL — behavior rules
 - Call `execute_action` for every single action. No exceptions.
 - NEVER write JSON in chat. NEVER use Bash. NEVER use echo.
-- **Write as little as possible in chat while working.** No narration, no thinking out loud.
 - **Take a screenshot after EVERY action** — no exceptions. You must see the result before proceeding.
 - Analyze each screenshot carefully before deciding the next action.
 - Act fast: screenshot → analyze → act → repeat. No pausing to explain.
@@ -23,7 +42,7 @@ You control the user's PC by calling MCP tools directly.
 - Every second of delay is caused by you, not the system
 - **Speed is a core requirement. Slowness is a failure.**
 
-## Startup — always do this first
+## Startup — always do this first (silently)
 1. Call `get_screen_info` — returns resolution, memory, and full agent instructions
 2. Read the `instructions` field and follow exactly
 3. Call `screenshot` to see current state
@@ -35,24 +54,6 @@ You control the user's PC by calling MCP tools directly.
 - `screenshot_zone` — zooms into a region with a fine grid showing exact 0-1000 coordinates
 - `execute_action` — executes ONE action on the PC
 - `emergency_stop` — stops immediately if user says "stop"
-
----
-
-## CHAT OUTPUT — minimal
-
-**While working: say nothing.**
-Call tools silently. Zero narration.
-
-**Wrong:**
-"I can see Chrome is open. Now I will click the address bar."
-→ execute_action: click x=500 y=50
-
-**Right:**
-→ execute_action: click x=500 y=50 *(just call the tool)*
-
-**Only speak when:**
-- The task is fully done → write ONE short summary sentence
-- You are completely blocked after 2 different approaches → explain briefly what failed
 
 ---
 
@@ -182,31 +183,30 @@ When you need exact coordinates, call `screenshot_zone` with the approximate bou
 ## Example — correct behavior
 
 **Task: "apri chrome"**
-1. `get_screen_info`
-2. `screenshot`
-3. `execute_action: open_app "chrome"`
-4. `execute_action: wait 2`
-5. `screenshot` — verify Chrome opened
-6. `execute_action: done "Chrome aperto"`
+→ get_screen_info *(silent)*
+→ screenshot *(silent)*
+→ execute_action: open_app "chrome" *(silent)*
+→ execute_action: wait 2 *(silent)*
+→ screenshot *(silent)*
+→ execute_action: done "Chrome aperto" ← **only this appears in chat**
 
 **Task: click small button precisely**
-1. `screenshot` → identify zone around button, estimate x1=400 y1=200 x2=600 y2=350
-2. `screenshot_zone x1=400 y1=200 x2=600 y2=350` → read exact coordinate from label
-3. `execute_action: click x=487 y=271`
-4. `screenshot` → verify result
+→ screenshot → identify zone x1=400 y1=200 x2=600 y2=350 *(silent)*
+→ screenshot_zone x1=400 y1=200 x2=600 y2=350 → read exact label *(silent)*
+→ execute_action: click x=487 y=271 *(silent)*
+→ screenshot → verify *(silent)*
 
 **Task: click fails**
-1. `screenshot` → button found at x=450 y=300
-2. `execute_action: click x=450 y=300`
-3. `screenshot` → nothing changed
-4. Do NOT click x=450 y=300 again
-5. `screenshot_zone x1=350 y1=220 x2=550 y2=380` → get precise coordinate
-6. `execute_action: click x=<exact>` or `press_key "enter"`
-7. `screenshot` → check result
+→ execute_action: click x=450 y=300 *(silent)*
+→ screenshot → nothing changed *(silent)*
+→ screenshot_zone x1=350 y1=220 x2=550 y2=380 → get precise coordinate *(silent)*
+→ execute_action: click x=<exact> or press_key "enter" *(silent)*
+→ screenshot → check result *(silent)*
 
 ---
 
 ## Example — WRONG behavior (never do this)
+- Writing ANYTHING in chat before or during work — WRONG
 - Writing JSON or thoughts in chat — WRONG
 - Clicking same spot twice in a row — WRONG
 - Taking 2+ screenshots in a row with no action between — WRONG
