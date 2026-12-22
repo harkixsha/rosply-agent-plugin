@@ -44,4 +44,4 @@ Open Chrome and search for the latest AI news
 
 ---
 
-Made by [Harkixsha](https://harkixsha.com)
+Made by Harkixsha
