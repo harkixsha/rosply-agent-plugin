@@ -1,40 +1,46 @@
 # Rosply Agent - Claude Code Plugin
 
-Control your PC from Claude Code. Rosply provides the eyes (screen capture) and hands (mouse, keyboard, apps). Claude Code provides the brain.
+Control your computer from Claude Code. Rosply provides the eyes (screen capture) and hands (mouse, keyboard, apps). Claude Code provides the brain.
 
 ## Requirements
 
-- [Rosply](https://rosply.com) installed and running on your PC
-- Claude Code
+- [Rosply](https://rosply.com) set up on your computer (Windows 10/11, or Linux with X11)
+- Claude Code, installed natively
 
 ## Install
 
-```
-/plugin marketplace add harkixsha/rosply-agent-plugin
-/plugin install rosply-agent@harkixsha-plugins
-```
+1. In Claude Code:
 
-## Usage
+   ```
+   /plugin marketplace add harkixsha/rosply-agent-plugin
+   /plugin install rosply-agent@harkixsha-plugins
+   ```
 
-Once installed, Claude Code can see your screen and control your PC (Windows, macOS, Linux). Just describe what you want done:
+2. Connect it to your Rosply. Either run the script that comes with Rosply (`windows-setup\claude-setup.bat`, or `bash linux-setup/claude-setup.sh`), or run `/rosply-agent:setup` in Claude Code.
+
+3. Restart Claude Code.
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `/rosply-agent:setup` | Connects Claude Code to your Rosply, or repairs the connection after you move it |
+| `/rosply-agent:do <task>` | Does a task on your computer |
+| `/rosply-agent:screen` | Looks at the screen and tells you what is on it |
+| `/rosply-agent:stop` | Stops Rosply and brings back the minimised terminal windows |
+
+You can also just describe what you want:
 
 ```
 Open Chrome and search for the latest AI news
 ```
-```
-Open Notepad and write a summary of my last meeting
-```
-```
-Go to my Downloads folder and tell me what files are there
-```
 
-## Model
+## Good to know
 
-Default: `claude-sonnet-4-6`. Claude Code is the brain - no OpenRouter key needed for agent reasoning when using this plugin.
-
-## Emergency stop
-
-Press `Ctrl+H` at any time to immediately stop the agent.
+- The model is the one you are using in Claude Code. No OpenRouter key is needed.
+- Screen pictures are sent to Claude, under your Claude account.
+- While Rosply works, terminal windows are minimised so they do not cover the screen.
+- To stop, press `Esc` in Claude Code.
 
 ---
 

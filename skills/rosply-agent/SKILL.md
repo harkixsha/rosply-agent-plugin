@@ -6,6 +6,8 @@ description: Control the user's PC via the Rosply agent. Use when asked to open 
 
 You control the user's PC by calling MCP tools directly.
 
+If the `rosply-agent` tools are not available, do not try another way: tell the user to run `/rosply-agent:setup` and stop.
+
 ---
 
 ## ZERO CHAT OUTPUT WHILE WORKING

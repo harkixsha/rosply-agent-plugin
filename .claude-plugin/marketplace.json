@@ -9,7 +9,7 @@
     {
       "name": "rosply-agent",
       "source": "./",
-      "description": "Control your Windows PC from Claude Code — screenshots, mouse, keyboard, apps and more."
+      "description": "Control your Windows or Linux computer from Claude Code — screenshots, mouse, keyboard, apps and more."
     }
   ]
 }
