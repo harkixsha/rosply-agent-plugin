@@ -37,17 +37,31 @@ Open Chrome and search for the latest AI news
 
 ## Live mode (voice) - recommended
 
-1. Open Claude Code from the **Claude app for Windows**.
-2. Press the **live mode** button (**Talk to Claude**) in the box at the bottom right.
+1. Open Claude Code from the **Claude app for Windows**. Make sure you are in the **Code** area of the app first.
+2. Press the **live mode** button (**Talk to Claude**) in the box at the bottom right, circled in red below.
+
+   ![The live mode button in the Claude app](images/live-mode-button.png)
+
 3. Say: **"Start a session with Claude Code and tell him to start Rosply."**
 4. When it asks for access or confirmation, say **"Yes"**. If a permission request shows on screen, approve it there: a spoken yes cannot.
 5. Now just talk. Say **"stop"** to end, or press `Esc` twice.
 
 The live mode button is a Claude feature, in beta on some Claude plans.
 
+## Live mode or terminal?
+
+The work itself takes the same time in both. Live mode only *feels* faster:
+
+| | Live mode (Claude app) | Terminal `/voice call` |
+|---|---|---|
+| Speed of the work | same | same |
+| Starts talking right away | yes | no |
+| Stops when you talk over it | yes | no |
+| Voice | soft | standard |
+
 ## Other ways
 
-- **Terminal, voice:** use `/voice call`. It works but is a bit slow.
+- **Terminal, voice:** use `/voice call`, then just say **"Start Rosply"**.
 - **Text:** just type what you want done, in the app or in a terminal.
 
 Voice starts only when you ask for it.
