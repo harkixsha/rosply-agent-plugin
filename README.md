@@ -48,6 +48,8 @@ Open Chrome and search for the latest AI news
 
 The live mode button is a Claude feature, in beta on some Claude plans.
 
+**Note:** the first 20-30 seconds after starting Rosply are a bit slower. After that it speeds up.
+
 ## Live mode or terminal?
 
 The work itself takes the same time in both. Live mode only *feels* faster:
