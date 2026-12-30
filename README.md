@@ -35,14 +35,26 @@ You can also just describe what you want:
 Open Chrome and search for the latest AI news
 ```
 
-## Call mode
+## Live mode (voice) - recommended
 
-Only when you ask for it; otherwise everything stays text. Say or write `start a Rosply call`.
+1. Open Claude Code from the **Claude app for Windows**.
+2. Press the **live mode** button (**Talk to Claude**) in the box at the bottom right.
+3. Say: **"Start a session with Claude Code and tell him to start Rosply."**
+4. When it asks for access or confirmation, say **"Yes"**. If a permission request shows on screen, approve it there: a spoken yes cannot.
+5. Now just talk. Say **"stop"** to end, or press `Esc` twice.
 
-- In Claude Desktop or claude.ai/code, press **Talk to Claude** first: Claude speaks, Rosply does the work.
-- In a terminal, Rosply listens and speaks. Say `let's stop this call` to end it.
+The live mode button is a Claude feature, in beta on some Claude plans.
 
-Call mode needs a Rosply version that has it. With an older one the plugin keeps working in text.
+## Other ways
+
+- **Terminal, voice:** use `/voice call`. It works but is a bit slow.
+- **Text:** just type what you want done, in the app or in a terminal.
+
+Voice starts only when you ask for it.
+
+## Newer features
+
+Call mode, exact clicks, typing with Enter, working in small pieces, learned routines and the status text on the overlay need a newer Rosply version. With an older one the plugin keeps working with the basic actions.
 
 ## Good to know
 
