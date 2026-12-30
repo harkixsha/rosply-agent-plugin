@@ -35,6 +35,15 @@ You can also just describe what you want:
 Open Chrome and search for the latest AI news
 ```
 
+## Call mode
+
+Only when you ask for it; otherwise everything stays text. Say or write `start a Rosply call`.
+
+- In Claude Desktop or claude.ai/code, press **Talk to Claude** first: Claude speaks, Rosply does the work.
+- In a terminal, Rosply listens and speaks. Say `let's stop this call` to end it.
+
+Call mode needs a Rosply version that has it. With an older one the plugin keeps working in text.
+
 ## Good to know
 
 - The model is the one you are using in Claude Code. No OpenRouter key is needed.
