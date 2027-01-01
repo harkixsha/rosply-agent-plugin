@@ -4,25 +4,19 @@
 
 **Give Claude Code a mouse.** Claude Code lives in the terminal; with Rosply it can also see your screen, move the pointer, type, click and open apps. Claude does the thinking, Rosply does the doing. It uses the Claude account you already have, so no other model key is needed.
 
-[Rosply on GitHub](https://github.com/harkixsha/rosply) · [Documentation](https://rosply.com/docs#claude-code) · [rosply.com](https://rosply.com)
+[Documentation](https://rosply.com/docs#claude-code) · [rosply.com](https://rosply.com)
 
 ## What you need
 
 | | |
 |---|---|
-| **Rosply** | The program this plugin talks to. Free: see [harkixsha/rosply](https://github.com/harkixsha/rosply) |
+| **Rosply** | The program this plugin talks to: get it from [rosply.com](https://rosply.com) |
 | **Claude Code** | Installed and signed in |
 | **Computer** | Windows 10 or 11, or Linux with an X11 session |
 
 ## Install
 
-**1. Install Rosply** (needs [Node.js 18 to 24](https://nodejs.org)):
-
-```
-npx github:harkixsha/rosply
-```
-
-The setup starts by itself. When it finishes, press **Start Rosply**.
+**1. Install Rosply:** get it from [rosply.com](https://rosply.com), run its setup, then press **Start Rosply**.
 
 **2. Connect it.** Either of these:
 
