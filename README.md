@@ -2,8 +2,6 @@
 
 <a href="media/rosply-claude-code.mp4"><img src="media/preview.webp" alt="Claude Code asks, Rosply does it on the screen: a 3D flight to the Matterhorn, a note, then a form fixed and tested" width="100%"></a>
 
-<p align="center"><a href="media/rosply-claude-code.mp4"><b>▶ Watch the whole video, with sound</b></a></p>
-
 **Give Claude Code a mouse.** Claude Code lives in the terminal; with Rosply it can also see your screen, move the pointer, type, click and open apps. Claude does the thinking, Rosply does the doing. It uses the Claude account you already have, so no other model key is needed.
 
 [Rosply on GitHub](https://github.com/harkixsha/rosply) · [Documentation](https://rosply.com/docs#claude-code) · [rosply.com](https://rosply.com)
