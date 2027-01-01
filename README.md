@@ -1,6 +1,6 @@
 # Rosply Agent: Claude Code plugin
 
-<a href="media/rosply-claude-code.mp4"><img src="media/preview.gif" alt="Claude Code asks, Rosply does it on the screen: a 3D flight to the Matterhorn, then a note" width="100%"></a>
+https://github.com/user-attachments/assets/c5697928-192c-4a06-850b-0465ae54b365
 
 **Give Claude Code a mouse.** Claude Code lives in the terminal; with Rosply it can also see your screen, move the pointer, type, click and open apps. Claude does the thinking, Rosply does the doing. It uses the Claude account you already have, so no other model key is needed.
 
